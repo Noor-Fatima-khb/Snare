@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms of Service — Loopflix (fictional)</title>
+  <style>
+    body { margin:0; font:15px/1.65 Georgia, "Times New Roman", serif; color:#222; background:#fff; }
+    .demo-bar { background:#0f0f12; color:#fff; padding:10px 20px; display:flex; justify-content:space-between; align-items:center; font:13px ui-sans-serif, system-ui, sans-serif; }
+    .demo-bar button { font:inherit; font-weight:700; background:#fff; color:#0f0f12; border:0; border-radius:8px; padding:8px 14px; cursor:pointer; }
+    .demo-bar a { color:#c4b5fd; }
+    article { max-width:720px; margin:40px auto 120px; padding:0 20px; }
+    h1 { font-size:30px; } h2 { font-size:18px; margin-top:28px; }
+    p { margin:10px 0; }
+  </style>
+</head>
+<body>
+  <div class="demo-bar" data-snare-ui><span><b>Snare test page.</b> Fictional terms with common buried clauses.</span><span><a href="index.html">← Checkout demo</a> &nbsp; <button id="scan">Read the fine print</button></span></div>
+  <article>
+    <h1>Loopflix Terms of Service</h1>
+    <p>Last updated: January 1, 2026. Please read these Terms carefully.</p>
+
+    <h2>1. Subscriptions</h2>
+    <p>Your Loopflix membership will automatically renew at the end of each billing period and you authorise us to charge your payment method on a recurring basis. All payments are non-refundable, including for partially used periods.</p>
+
+    <h2>2. Changes to these Terms</h2>
+    <p>We may modify these Terms at any time without prior notice. Your continued use of the Service constitutes your acceptance of the revised Terms.</p>
+
+    <h2>3. Your Content</h2>
+    <p>By posting content you grant Loopflix a worldwide, perpetual, irrevocable, royalty-free, sublicensable license to use, reproduce, modify and distribute that content.</p>
+
+    <h2>4. Privacy</h2>
+    <p>We may share your personal information with our advertising partners and other third parties for marketing purposes. We retain your information for as long as we deem necessary, even after you close your account.</p>
+
+    <h2>5. Termination</h2>
+    <p>We may suspend or terminate your account at any time, for any reason, without notice.</p>
+
+    <h2>6. Dispute Resolution</h2>
+    <p>You and Loopflix agree that any dispute will be resolved by binding individual arbitration. You waive any right to participate in a class action lawsuit or class-wide arbitration.</p>
+
+    <h2>7. Limitation of Liability</h2>
+    <p>In no event shall our total liability to you exceed the amount you paid to us in the three months before the claim, or $50, whichever is less.</p>
+  </article>
+  <script src="../src/engine/dom-utils.js"></script>
+  <script src="../src/engine/terms.js"></script>
+  <script src="../src/engine/rules.js"></script>
+  <script src="../src/ui/overlay.js"></script>
+  <script>
+    function snareScan() { SnareOverlay.render(SnareEngine.scan(document, { forceTerms: true })); }
+    document.getElementById('scan').addEventListener('click', snareScan);
+    if (location.hash === '#scan') setTimeout(snareScan, 200);
+  </script>
+</body>
+</html>

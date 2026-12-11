@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Snare</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="logo" aria-hidden="true"></span>Snare</div>
+    <label class="toggle"><input type="checkbox" id="auto"> Auto-highlight</label>
+  </header>
+
+  <section class="summary" aria-live="polite">
+    <div class="ring" id="ring" style="--p:0"><span id="grade">–</span></div>
+    <div>
+      <h1 id="headline">Scanning…</h1>
+      <p id="sub">Looking for design that works against you.</p>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button id="show" class="primary">Highlight on page</button>
+    <button id="terms">Read the fine print</button>
+  </div>
+
+  <ul id="list" class="list" aria-label="Findings"></ul>
+
+  <footer>Runs 100% locally. Nothing about the pages you visit leaves your browser.</footer>
+  <script src="popup.js"></script>
+</body>
+</html>

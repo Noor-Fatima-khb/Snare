@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Snare — Dark Pattern & Design-Risk Scanner",
+  "short_name": "Snare",
+  "version": "1.0.0",
+  "description": "Flags pre-ticked boxes, hidden subscriptions, lopsided cookie banners, fake 'click Allow' prompts and risky permission requests — in plain language.",
+  "icons": { "16": "src/icons/icon16.png", "48": "src/icons/icon48.png", "128": "src/icons/icon128.png" },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_icon": { "16": "src/icons/icon16.png", "48": "src/icons/icon48.png" }
+  },
+  "background": { "service_worker": "src/background.js" },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*", "file:///*"],
+      "js": ["src/content/hooks.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    },
+    {
+      "matches": ["http://*/*", "https://*/*", "file:///*"],
+      "js": ["src/engine/dom-utils.js", "src/engine/terms.js", "src/engine/rules.js", "src/ui/overlay.js", "src/content/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

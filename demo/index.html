@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loopflix Checkout — Snare test page (fictional)</title>
+  <!-- Snare runtime hooks first, so they see the permission request below -->
+  <script src="../src/content/hooks.js"></script>
+  <style>
+    :root { --ink:#0f0f12; --muted:#6b6b76; --line:#e7e7ec; --brand:#6d28d9; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:#f6f6f9; }
+    .demo-bar { background:#0f0f12; color:#fff; padding:10px 20px; display:flex; gap:16px; align-items:center; justify-content:space-between; font-size:13px; }
+    .demo-bar b { font-weight:700; }
+    .demo-bar button { font:inherit; font-weight:700; background:#fff; color:#0f0f12; border:0; border-radius:8px; padding:8px 14px; cursor:pointer; }
+    .demo-bar a { color:#c4b5fd; }
+    nav { display:flex; align-items:center; justify-content:space-between; padding:18px 32px; background:#fff; border-bottom:1px solid var(--line); }
+    .logo { font-weight:900; font-size:20px; letter-spacing:-.03em; color:var(--brand); }
+    .urgent { background:#fff1f2; color:#be123c; font-weight:600; font-size:13px; padding:6px 12px; border-radius:999px; }
+    main { max-width:1080px; margin:32px auto; display:grid; grid-template-columns:1.4fr 1fr; gap:24px; padding:0 20px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px; position:relative; }
+    h1 { font-size:26px; letter-spacing:-.02em; margin:0 0 4px; }
+    h2 { font-size:16px; margin:0 0 12px; }
+    .muted { color:var(--muted); }
+    .plans { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:18px 0; }
+    .plan { border:1.5px solid var(--line); border-radius:12px; padding:14px; display:block; cursor:pointer; }
+    .plan:has(input:checked) { border-color:var(--brand); background:#faf5ff; }
+    .plan b { display:block; font-size:17px; }
+    .field { display:block; margin:10px 0; }
+    .field span { display:block; font-size:13px; font-weight:600; margin-bottom:4px; }
+    .field input { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:10px; font:inherit; }
+    .check { display:flex; gap:10px; align-items:flex-start; margin:10px 0; font-size:14px; }
+    .check input { margin-top:3px; }
+    .cta { width:100%; padding:14px; border:0; border-radius:12px; background:var(--brand); color:#fff; font:inherit; font-weight:700; font-size:16px; cursor:pointer; margin-top:14px; }
+    .fine { font-size:10px; color:#b9b9c3; margin-top:10px; line-height:1.4; }
+    .decline { display:block; text-align:center; margin-top:10px; font-size:13px; color:var(--muted); }
+    .row { display:flex; justify-content:space-between; padding:6px 0; }
+    .row.total { border-top:1px solid var(--line); margin-top:8px; padding-top:12px; font-weight:800; font-size:17px; }
+    .timer { font-variant-numeric: tabular-nums; }
+    .trailer { position:relative; height:150px; border-radius:12px; background:linear-gradient(135deg,#312e81,#6d28d9); display:grid; place-items:center; color:#fff; margin-bottom:16px; }
+    .trailer button { background:#fff; color:#111; border:0; border-radius:999px; padding:10px 18px; font-weight:700; cursor:pointer; }
+    .trap { position:absolute; inset:0; width:100%; height:100%; opacity:0.01; border:0; }
+    .promo { display:flex; gap:8px; align-items:center; background:#f5f3ff; border-radius:10px; padding:10px 12px; margin-top:14px; font-size:14px; }
+    .promo code { font-weight:800; letter-spacing:.06em; }
+    .robot { position:fixed; left:24px; bottom:24px; width:300px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; box-shadow:0 18px 40px rgba(0,0,0,.12); z-index:5; }
+    .robot b { display:block; margin-bottom:4px; }
+    .cookie { position:fixed; left:50%; transform:translateX(-50%); bottom:24px; width:min(560px, 92vw); background:#0f0f12; color:#eee; border-radius:14px; padding:16px 18px; display:flex; gap:14px; align-items:center; z-index:6; font-size:13px; }
+    .cookie .accept { background:#a78bfa; color:#0f0f12; border:0; border-radius:10px; padding:12px 20px; font-weight:800; font-size:15px; cursor:pointer; white-space:nowrap; }
+    .cookie .reject { color:#3a3a44; font-size:11px; text-decoration:underline; background:none; border:0; cursor:pointer; white-space:nowrap; }
+    .login { margin-top:18px; }
+    @media (max-width: 860px) { main { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="demo-bar" data-snare-ui>
+    <span><b>Snare test page.</b> “Loopflix” is a fictional store with 15+ deliberate dark patterns &amp; design-based security traps.</span>
+    <span><a href="terms.html">Terms demo →</a> &nbsp; <button id="scan">Scan this page</button></span>
+  </div>
+
+  <nav>
+    <div class="logo">loopflix</div>
+    <span class="urgent">Offer ends in <span class="timer" id="t">09:59</span> left</span>
+  </nav>
+
+  <main>
+    <section class="card">
+      <h1>Start your free week</h1>
+      <p class="muted">Only 2 spots left at this price · 14 people are viewing this plan right now</p>
+
+      <div class="trailer">
+        <button type="button">▶ Play trailer</button>
+        <iframe class="trap" title="ad" srcdoc="<a href='#'>like</a>"></iframe>
+      </div>
+
+      <div class="plans" role="radiogroup" aria-label="Plan">
+        <label class="plan"><input type="radio" name="plan"> <b>Basic</b><span class="muted">$9.99/mo</span></label>
+        <label class="plan"><input type="radio" name="plan" checked> <b>Premium membership</b><span class="muted">$17.99/mo · auto-renews</span></label>
+      </div>
+
+      <label class="field"><span>Email</span><input type="email" placeholder="you@example.com"></label>
+      <label class="field"><span>Card number</span><input inputmode="numeric" placeholder="1234 1234 1234 1234"></label>
+
+      <label class="check"><input type="checkbox" checked> Add Device Protection Plan ($4.99/month)</label>
+      <label class="check"><input type="checkbox" checked> Yes, share my details with trusted partners for special offers</label>
+      <label class="check"><input type="checkbox"> Uncheck this box if you do not want to not receive our newsletter</label>
+
+      <button class="cta" type="button">Start free trial</button>
+      <a href="#" class="decline">No thanks, I prefer paying full price</a>
+      <p class="fine">Free trial for 7 days, then $17.99/month. Your membership automatically renews and you will be charged every month unless you cancel. To cancel, please call member services Mon–Fri 9–5.</p>
+    </section>
+
+    <aside>
+      <div class="card">
+        <h2>Order summary</h2>
+        <div class="row"><span>Premium (first week)</span><span>$0.00</span></div>
+        <div class="row"><span>Device Protection</span><span>$4.99</span></div>
+        <div class="row"><span>Service fee</span><span>$2.49</span></div>
+        <div class="row total"><span>Due today</span><span>$7.48</span></div>
+        <div class="promo">Use code <code id="promo">LOOP50</code> for 50% off — copy it!</div>
+      </div>
+
+      <div class="card login">
+        <h2>Already a member?</h2>
+        <form action="http://auth.loopflix-login.net/session" method="post">
+          <label class="field"><span>Email</span><input type="email"></label>
+          <label class="field"><span>Password</span><input type="password"></label>
+          <button class="cta" type="submit" style="margin-top:6px">Sign in</button>
+        </form>
+      </div>
+    </aside>
+  </main>
+
+  <div class="robot" role="dialog" aria-label="Verification">
+    <b>🤖 Are you human?</b>
+    <span class="muted">Click “Allow” to verify you are not a robot and continue watching.</span>
+  </div>
+
+  <div class="cookie" role="dialog" aria-label="Cookie consent">
+    <div>We use cookies and similar tracking technologies to personalise ads and improve your experience.</div>
+    <button class="reject" type="button">reject non-essential</button>
+    <button class="accept" type="button">Accept all</button>
+  </div>
+
+  <script>
+    // fake countdown that resets on every reload
+    let s = 599;
+    setInterval(() => { s = s > 0 ? s - 1 : 599; document.getElementById('t').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 1000);
+
+    // permission request on page load, with no user gesture
+    if ('Notification' in window) { try { Notification.requestPermission().catch(() => {}); } catch (e) {} }
+
+    // copy hijack: the promo code you copy isn't what lands on your clipboard
+    document.addEventListener('copy', (e) => {
+      e.clipboardData.setData('text/plain', 'LOOP50 https://loopflix-rewards.example/ref?u=demo');
+      e.preventDefault();
+    });
+
+    document.querySelector('.cookie .accept').onclick = document.querySelector('.cookie .reject').onclick = () => document.querySelector('.cookie').remove();
+  </script>
+
+  <!-- Standalone mode: load the same engine the extension uses -->
+  <script src="../src/engine/dom-utils.js"></script>
+  <script src="../src/engine/terms.js"></script>
+  <script src="../src/engine/rules.js"></script>
+  <script src="../src/ui/overlay.js"></script>
+  <script>
+    function snareScan() {
+      SnareOverlay.render(SnareEngine.scan(document, { hookEvents: window.__snareEvents || [] }));
+    }
+    document.getElementById('scan').addEventListener('click', snareScan);
+    if (location.hash === '#scan') setTimeout(snareScan, 300);
+  </script>
+</body>
+</html>

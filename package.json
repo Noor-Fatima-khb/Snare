@@ -1,0 +1,13 @@
+{
+  "name": "snare",
+  "version": "1.0.0",
+  "description": "Chrome extension that flags dark patterns and design-based security traps in plain language.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.0"
+  }
+}
