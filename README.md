@@ -76,6 +76,8 @@ The engine (`src/engine/`) is plain JavaScript with **no extension APIs**, so th
 
 Scoring: high = 18, medium = 9, low = 4 points, passed through `100·(1 − e^(−x/45))` so one terrible page doesn’t instantly hit 100, then mapped to a grade A–F.
 
+**A grade is not a safety certificate.** It only measures what Snare’s current rules can detect. Every result says so: an A reads *“Nothing matched Snare’s current checks… It does not mean the page has no dark patterns,”* and every scan lists what was checked and what this particular page hid from the checks (non-English text, text inside images, unlabeled buttons, cross-site frames, brand-new tricks).
+
 ## Design decisions
 
 - **Plain language first.** Findings are written for the person being manipulated, not for a compliance auditor: *“You can’t join a class action”* instead of *“Class action waiver detected (§6)”*.
@@ -88,7 +90,7 @@ Scoring: high = 18, medium = 9, low = 4 points, passed through `100·(1 − e^(�
 
 ```bash
 npm install
-npm test        # 23 tests: every rule, both demo pages, scoring
+npm test        # 25 tests: every rule, both demo pages, scoring, honest grading
 ```
 
 Add a rule: write a function `(document) → finding[]` in `src/engine/rules.js`, add it to `RULES`, add a test.

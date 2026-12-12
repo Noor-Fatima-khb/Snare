@@ -57,6 +57,12 @@
   .item .q { font-size: 12px; color: #666; margin-top: 6px; padding: 6px 8px; background: #f6f6f6; border-radius: 6px; display: none; font-style: italic; }
   .item.open .e, .item.open .q { display: block; }
   .empty { padding: 28px 16px; text-align: center; color: #666; font-size: 13px; }
+  .note { margin: 0 12px 10px; padding: 8px 10px; border-radius: 10px; background: #f6f6f6; color: #444; font-size: 12px; line-height: 1.45; }
+  .scope { margin: 0 12px 12px; font-size: 12px; color: #444; }
+  .scope summary { cursor: pointer; font-weight: 600; color: #111; }
+  .scope-h { margin: 8px 0 3px; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #888; }
+  .scope ul { margin: 0; padding-left: 18px; }
+  .scope li { margin: 2px 0; }
   `;
 
   let host, shadow, layer, tip, panel, state = { result: null, filter: 'all', boxes: [] };
@@ -154,7 +160,7 @@
 
     panel.innerHTML =
       '<div class="hd"><div class="grade" style="background:' + gradeColor(r.grade) + '">' + esc(r.grade) + '</div>' +
-      '<div><h3>' + (r.findings.length ? r.findings.length + ' thing' + (r.findings.length > 1 ? 's' : '') + ' to watch' : 'Nothing sneaky found') + '</h3>' +
+      '<div><h3>' + (r.findings.length ? r.findings.length + ' thing' + (r.findings.length > 1 ? 's' : '') + ' to watch' : 'Nothing matched Snare’s checks') + '</h3>' +
       '<p>Risk score ' + r.score + '/100 · ' + r.counts.high + ' high · ' + r.counts.medium + ' medium · ' + r.counts.low + ' low</p></div>' +
       '<span class="sp"></span><button class="icon" data-act="min" aria-label="Collapse panel">–</button><button class="icon" data-act="close" aria-label="Close Snare">×</button></div>' +
       (r.findings.length ? '<div class="filters" role="toolbar" aria-label="Filter findings">' + cats.map(function (c) {
@@ -167,7 +173,11 @@
           '<div class="m">' + esc(SEV[f.severity].label) + ' · ' + esc(CAT[f.category] || f.category) + (f.el ? '' : ' · page-wide') + '</div>' +
           '<div class="e">' + esc(f.explain) + '<br><br><b>What to do:</b> ' + esc(f.advice) + '</div>' +
           (f.evidence ? '<div class="q">“' + esc(f.evidence) + '”</div>' : '') + '</span></button>';
-      }).join('') : '<div class="empty">No dark patterns or design-based security traps detected on this page.</div>') + '</div>';
+      }).join('') : '') + '</div>' +
+      (r.gradeNote ? '<div class="note">' + esc(r.gradeNote) + '</div>' : '') +
+      (r.coverage ? '<details class="scope"' + (r.findings.length ? '' : ' open') + '><summary>What Snare checked, and what it couldn’t</summary>' +
+        '<p class="scope-h">Checked</p><ul>' + r.coverage.checked.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+        '<p class="scope-h">Couldn’t check here</p><ul>' + r.coverage.notChecked.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></details>' : '');
 
     panel.addEventListener('click', function (ev) {
       const t = ev.target.closest('button');

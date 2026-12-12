@@ -19,12 +19,22 @@
     </div>
   </section>
 
+  <p class="note" id="note" hidden></p>
+
   <div class="actions">
     <button id="show" class="primary">Highlight on page</button>
     <button id="terms">Read the fine print</button>
   </div>
 
   <ul id="list" class="list" aria-label="Findings"></ul>
+
+  <details class="scope" id="scope" hidden>
+    <summary>What Snare checked, and what it couldn’t</summary>
+    <p class="scope-h">Checked</p>
+    <ul id="checked"></ul>
+    <p class="scope-h">Couldn’t check here</p>
+    <ul id="blind"></ul>
+  </details>
 
   <footer>Runs 100% locally. Nothing about the pages you visit leaves your browser.</footer>
   <script src="popup.js"></script>

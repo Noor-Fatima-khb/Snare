@@ -26,6 +26,8 @@
       score: result.score,
       grade: result.grade,
       counts: result.counts,
+      gradeNote: result.gradeNote,
+      coverage: result.coverage,
       url: location.href,
       findings: result.findings.map(function (f) {
         return { rule: f.rule, category: f.category, severity: f.severity, title: f.title, explain: f.explain, advice: f.advice, evidence: f.evidence, onPage: !!f.el };

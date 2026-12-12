@@ -139,6 +139,24 @@ test('terms analyzer finds buried clauses and respects "we do not sell"', () => 
   assert.equal(Terms.analyze('We do not sell your personal information to third parties.').length, 0);
 });
 
+test('a clean result never claims the page is safe', () => {
+  const r = Engine.scan(dom('<html lang="fr"><body><p>Bonjour</p><button></button><img src="x.png"></body></html>'));
+  assert.equal(r.findings.length, 0);
+  assert.equal(r.grade, 'A');
+  assert.match(r.gradeNote, /does not mean the page has no dark patterns/);
+  assert.ok(r.coverage.checked.length > 0);
+  const blind = r.coverage.notChecked.join(' ');
+  assert.match(blind, /not in English/);
+  assert.match(blind, /images or canvas/);
+  assert.match(blind, /no readable label/);
+  assert.match(blind, /reworded tricks/);
+});
+
+test('a result with findings says it may be incomplete', () => {
+  const r = Engine.scan(dom('<label><input type="checkbox" checked> Send me marketing emails from partners</label>'));
+  assert.match(r.gradeNote, /There may be more/);
+});
+
 test('score is 0/A for a clean page and grows with severity', () => {
   assert.deepEqual(Engine.score([]), { score: 0, grade: 'A' });
   const many = Array.from({ length: 6 }, () => ({ severity: 'high' }));

@@ -25,10 +25,22 @@ function render(r) {
   $('grade').textContent = r.grade;
   $('ring').style.setProperty('--p', Math.max(r.score, 4));
   $('ring').style.setProperty('--c', GRADE_COLOR[r.grade]);
-  $('headline').textContent = n ? `${n} thing${n > 1 ? 's' : ''} to watch on this page` : 'Nothing sneaky found';
+  $('headline').textContent = n ? `${n} thing${n > 1 ? 's' : ''} to watch on this page` : 'Nothing matched Snare’s checks';
   $('sub').textContent = n
     ? `Risk ${r.score}/100 · ${r.counts.high} high · ${r.counts.medium} medium · ${r.counts.low} low`
-    : 'No dark patterns or design-based security traps detected.';
+    : 'Grade A from Snare’s current checks only.';
+  $('note').textContent = r.gradeNote || '';
+  $('note').hidden = !r.gradeNote;
+  if (r.coverage) {
+    const fill = (id, items) => {
+      $(id).innerHTML = '';
+      items.forEach((t) => { const li = document.createElement('li'); li.textContent = t; $(id).appendChild(li); });
+    };
+    fill('checked', r.coverage.checked);
+    fill('blind', r.coverage.notChecked);
+    $('scope').hidden = false;
+    $('scope').open = !n;
+  }
 
   const list = $('list');
   list.innerHTML = '';

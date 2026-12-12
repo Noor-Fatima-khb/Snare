@@ -1,7 +1,7 @@
 /*
  * Snare — rule engine.
  *
- * scan(document, { hookEvents }) → { findings, score, grade, counts }
+ * scan(document, { hookEvents }) → { findings, score, grade, counts, gradeNote, coverage }
  *
  * Every rule returns findings shaped like:
  *   { rule, category, severity, title, explain, advice, evidence, el }
@@ -465,6 +465,51 @@
     return { score: s, grade: grade };
   }
 
+  // ---------- honest reporting ----------
+  // A grade only measures what Snare's current rules can see. "Nothing found"
+  // must never read as "this page is safe", so every result carries a note
+  // about what was checked and what this page hid from the checks.
+
+  const CHECKED = [
+    'Pre-ticked boxes and pre-selected upsells',
+    'Cookie banners (Accept vs Reject)',
+    'Guilt-trip, urgency and hidden-cost wording (English only)',
+    'Subscription and cancellation traps',
+    'Permission prompts, clipboard swaps and invisible overlays',
+    'Password forms and where they send data',
+    'Terms of Service clauses (on ToS pages)'
+  ];
+
+  function coverage(doc) {
+    const blind = [];
+    try {
+      const lang = (doc.documentElement.getAttribute('lang') || '').trim().toLowerCase();
+      if (lang && lang.indexOf('en') !== 0) {
+        blind.push('This page is not in English, and Snare’s wording checks are English-only.');
+      }
+      let frames = 0;
+      Array.prototype.forEach.call(doc.querySelectorAll('iframe'), function (f) {
+        try { if (!f.contentDocument) frames++; } catch (e) { frames++; }
+      });
+      if (frames) blind.push(frames + ' embedded frame' + (frames > 1 ? 's' : '') + ' from other sites could not be read.');
+      const pics = doc.querySelectorAll('canvas, img').length;
+      if (pics) blind.push('Text inside images or canvas (' + pics + ' on this page) can’t be read.');
+      let unlabeled = 0;
+      Array.prototype.forEach.call(doc.querySelectorAll('button, [role="button"], a'), function (el) {
+        if (!D.cleanText(D.textOf(el) || el.getAttribute('aria-label') || el.getAttribute('title') || '')) unlabeled++;
+      });
+      if (unlabeled) blind.push(unlabeled + ' button' + (unlabeled > 1 ? 's or links have' : ' or link has') + ' no readable label, so Snare can’t tell what ' + (unlabeled > 1 ? 'they do' : 'it does') + '.');
+    } catch (e) { /* coverage is best-effort */ }
+    blind.push('Brand-new or reworded tricks that no rule describes yet.');
+    return { checked: CHECKED.slice(), notChecked: blind };
+  }
+
+  function gradeNote(findingCount) {
+    return findingCount === 0
+      ? 'Nothing matched Snare’s current checks. This grade reflects only what Snare can detect today. It does not mean the page has no dark patterns.'
+      : 'Based only on what Snare’s current checks can detect. There may be more that Snare can’t see.';
+  }
+
   function scan(doc, opts) {
     opts = opts || {};
     let findings = [];
@@ -479,10 +524,10 @@
     const s = score(findings);
     const counts = { high: 0, medium: 0, low: 0 };
     findings.forEach(function (f) { counts[f.severity]++; });
-    return { findings: findings, score: s.score, grade: s.grade, counts: counts };
+    return { findings: findings, score: s.score, grade: s.grade, counts: counts, gradeNote: gradeNote(findings.length), coverage: coverage(doc) };
   }
 
-  const api = { scan: scan, score: score, hookFindings: hookFindings, _rules: { prechecked: prechecked, trickQuestions: trickQuestions, cookieBanner: cookieBanner, confirmshaming: confirmshaming, urgency: urgency, trialTrap: trialTrap, hiddenCosts: hiddenCosts, obstruction: obstruction, fakeAllowPrompt: fakeAllowPrompt, insecureForms: insecureForms, invisibleOverlays: invisibleOverlays } };
+  const api = { scan: scan, score: score, gradeNote: gradeNote, coverage: coverage, hookFindings: hookFindings, _rules: { prechecked: prechecked, trickQuestions: trickQuestions, cookieBanner: cookieBanner, confirmshaming: confirmshaming, urgency: urgency, trialTrap: trialTrap, hiddenCosts: hiddenCosts, obstruction: obstruction, fakeAllowPrompt: fakeAllowPrompt, insecureForms: insecureForms, invisibleOverlays: invisibleOverlays } };
   if (isNode) module.exports = api;
   else root.SnareEngine = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

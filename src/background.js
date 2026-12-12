@@ -6,7 +6,7 @@ chrome.runtime.onMessage.addListener((msg, sender) => {
   const tabId = sender.tab.id;
   chrome.action.setBadgeText({ tabId, text: msg.count ? String(msg.count) : '' });
   chrome.action.setBadgeBackgroundColor({ tabId, color: COLORS[msg.grade] || '#111111' });
-  chrome.action.setTitle({ tabId, title: msg.count ? `Snare: ${msg.count} finding${msg.count > 1 ? 's' : ''} (${msg.high} high risk)` : 'Snare: nothing sneaky found' });
+  chrome.action.setTitle({ tabId, title: msg.count ? `Snare: ${msg.count} finding${msg.count > 1 ? 's' : ''} (${msg.high} high risk)` : 'Snare: nothing matched its current checks (not a guarantee the page is clean)' });
 });
 
 chrome.runtime.onInstalled.addListener(() => {
