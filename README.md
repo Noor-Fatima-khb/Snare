@@ -2,6 +2,8 @@
 
 **A Chrome extension that reads a page the way a skeptical UX designer would, and tells you, in plain language, where the design is working against you.**
 
+**[Try the live demo →](https://noor-fatima-khb.github.io/Snare/)**
+
 Snare flags two kinds of problem:
 
 | | What it is | Examples |
@@ -22,7 +24,7 @@ Open **`demo/index.html`** in a browser and click **Scan this page**. It runs th
 
 `demo/terms.html` does the same for a Terms of Service page.
 
-> If GitHub Pages is enabled for this repo, the root URL redirects straight to the live demo.
+> Live demo: **[noor-fatima-khb.github.io/Snare](https://noor-fatima-khb.github.io/Snare/)**
 
 ## Install the extension
 
